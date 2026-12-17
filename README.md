@@ -1,27 +1,27 @@
-# IgxOverlaySettings
+# [Ignite UI for Angular 10.2 新機能] IgxOverlay – OverlaySettings の target プロパティ利用
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.2.0.
+IgxTimePicker のドロップダウンを表示する位置の基準を、OverlaySettings の `target` プロパティで指定するサンプルです。
 
-## Development server
+位置の基準になる要素は、非推奨になった `PositionSettings` の `target` ではなく、`OverlaySettings` の `target` に指定します。
+このサンプルでは、`ngAfterViewInit` で `OverlaySettings.target` に要素を設定し、`igx-time-picker` の `overlaySettings` に渡します。
+旧版にあった入力欄のカスタムテンプレート (`igxTimePickerTemplate`) は最新版にないため、タイムピッカー標準の入力欄を使い、「Today」ボタンは `igxPickerActions` で配置しています。
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+詳しい解説は、KB 記事「[[Ignite UI for Angular 10.2 新機能] IgxOverlay – OverlaySettings の target プロパティ利用](https://kb.jp.infragistics.com/?p=4593)」を参照してください。
 
-## Code scaffolding
+## ポイント
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- [src/app/home/home.ts](src/app/home/home.ts): `OverlaySettings` を定義し、`ngAfterViewInit` で `target` を設定しています。
+- [src/app/home/home.html](src/app/home/home.html): `igx-time-picker` に `overlaySettings` を渡し、「Today」ボタンを配置しています。
 
-## Build
+## 実行方法
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Node.js と npm が必要です。以下のコマンドで実行できます。
 
-## Running unit tests
+```powershell
+npm ci
+npm run dev
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## ライセンス
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+このリポジトリは Unlicense で公開されています。詳細は [LICENSE](LICENSE) を参照してください。
